@@ -92,7 +92,7 @@ public class Index : PageModel
             if (Input.ScopesConsented.Any())
             {
                 var scopes = Input.ScopesConsented;
-                if (ConsentOptions.EnableOfflineAccess == false)
+                if (DeviceOptions.EnableOfflineAccess == false)
                 {
                     scopes = scopes.Where(x =>
                         x != Open.IdentityServer.IdentityServerConstants.StandardScopes.OfflineAccess);

@@ -72,9 +72,8 @@ public class ProfileService : IProfileService
             context.IssuedClaims.Add(new Claim(Consts.LOI, loi.Value));
         }
 
-        // Add AMR (Authentication Method Reference) claim
-        var amr = context.Subject.Claims.FirstOrDefault(t => t.Type == JwtClaimTypes.AuthenticationMethod);
-        if (amr != null)
+        // Add AMR (Authentication Method Reference) claims
+        foreach (var amr in context.Subject.Claims.Where(t => t.Type == JwtClaimTypes.AuthenticationMethod))
         {
             context.IssuedClaims.Add(new Claim(JwtClaimTypes.AuthenticationMethod, amr.Value));
         }

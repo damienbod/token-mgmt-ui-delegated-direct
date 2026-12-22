@@ -106,7 +106,7 @@ public class RenamePasskeyModel : PageModel
         }
 
         // REVIEW: Only one of the .NET 10 user stores update the Name property of the passkey. Doing direct database access here to ensure the name is stored.
-        var passkeyEntity = await _dbContext.UserPasskeys.SingleOrDefaultAsync(userPasskey => userPasskey.CredentialId.SequenceEqual(credentialId));
+        var passkeyEntity = await _dbContext.UserPasskeys.SingleOrDefaultAsync(userPasskey => userPasskey.UserId == user.Id && userPasskey.CredentialId.SequenceEqual(credentialId));
         if (passkeyEntity != null)
         {
             passkeyEntity.Data.Name = Input?.Name;
