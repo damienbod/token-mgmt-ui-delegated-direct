@@ -3,7 +3,6 @@
     <File Path=".github/workflows/dotnet.yml" />
     <File Path="README.md" />
   </Folder>
-  <Project Path="src/IdentityProvider/IdentityProvider.csproj" />
   <Project Path="src/Idp.Domain.Migrations/Idp.Domain.Migrations.csproj" />
   <Project Path="src/Idp.Domain/Idp.Domain.csproj" />
   <Project Path="src/Idp/Idp.csproj" />
