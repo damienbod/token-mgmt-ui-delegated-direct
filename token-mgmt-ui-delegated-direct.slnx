@@ -3,7 +3,11 @@
     <File Path=".github/workflows/dotnet.yml" />
     <File Path="README.md" />
   </Folder>
-  <Project Path="src/IdentityProvider/IdentityProvider.csproj" />
+  <Project Path="src/Idp.Domain.Migrations/Idp.Domain.Migrations.csproj" />
+  <Project Path="src/Idp.Domain/Idp.Domain.csproj" />
+  <Project Path="src/Idp/Idp.csproj" />
+  <Project Path="src/Oidc.AppHost/Oidc.AppHost.csproj" />
+  <Project Path="src/Oidc.ServiceDefaults/Oidc.ServiceDefaults.csproj" />
   <Project Path="src/UI/Ui.csproj" />
   <Project Path="src/WebApi/WebApi.csproj" />
 </Solution>
