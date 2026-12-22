@@ -28,7 +28,7 @@ public class IndexModel : PageModel
         //var accessToken = await HttpContext.GetUserAccessTokenAsync(
         //    new UserTokenRequestParameters
         //    {
-        //        Scope = "myscope"
+        //        Scope = "scope-api"
         //    });
 
         //var photo = await _photoService.GetPhotoAsync(accessToken.AccessToken!);

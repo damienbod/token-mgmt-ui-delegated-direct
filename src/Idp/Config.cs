@@ -29,18 +29,21 @@ public static class Config
 
     public static IEnumerable<Client> Clients(IConfiguration configuration)
     {
-        var uiUrl = configuration.GetValue<string>("UiUrl");
-        var webOidcClientId = configuration.GetValue<string>(Consts.WebOidcClientId);
-        var webOidcClientSecret = configuration.GetValue<string>("WebOidcClientSecret");
+        var uiUrl = configuration["UiUrl"]
+            ?? throw new InvalidOperationException("UiUrl configuration is required.");
+        var webOidcClientId = configuration[Consts.WebOidcClientId]
+            ?? throw new InvalidOperationException($"{Consts.WebOidcClientId} configuration is required.");
+        var webOidcClientSecret = configuration["WebOidcClientSecret"]
+            ?? throw new InvalidOperationException("WebOidcClientSecret configuration is required.");
 
         // Interactive client using code flow + PKCE.
         return [
             new Client
             {
-                ClientId = webOidcClientId!,
+                ClientId = webOidcClientId,
                 ClientSecrets =
                 {
-                    new Secret(webOidcClientSecret!.Sha256())
+                    new Secret(webOidcClientSecret.Sha256())
                 },
                 //RequireDPoP = true,
                 RequirePushedAuthorization = true,

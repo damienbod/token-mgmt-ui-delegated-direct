@@ -64,6 +64,7 @@ var app = builder.Build();
 app.UseSecurityHeaders();
 
 app.UseHttpsRedirection();
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

@@ -62,7 +62,7 @@ builder.Services.AddSecurityHeaderPolicies()
     {
         return SecurityHeadersDefinitions.GetHeaderPolicyCollection(
             builder.Environment.IsDevelopment(),
-            builder.Configuration["OpenIDConnectSettings:Authority"]);
+            builder.Configuration["WebOidcAuthority"]);
     });
 
 var app = builder.Build();
@@ -84,6 +84,7 @@ app.UseSecurityHeaders();
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+app.UseAuthentication();
 app.UseAuthorization();
 app.MapRazorPages();
 
