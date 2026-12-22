@@ -98,7 +98,7 @@ internal static class HostingExtensions
         {
             options.ValidateOrigin = async (context) =>
             {
-                if (context.Origin == url.OriginalString)
+                if (string.Equals(context.Origin, url.GetLeftPart(UriPartial.Authority), StringComparison.OrdinalIgnoreCase))
                 {
                     return true;
                 }
