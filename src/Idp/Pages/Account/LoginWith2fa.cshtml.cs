@@ -61,7 +61,7 @@ public class LoginWith2faModel : PageModel
             return Page();
         }
 
-        returnUrl = returnUrl ?? Url.Content("~/");
+        returnUrl = string.IsNullOrEmpty(returnUrl) ? Url.Content("~/") : returnUrl;
 
         var user = await _signInManager.GetTwoFactorAuthenticationUserAsync();
         if (user == null)

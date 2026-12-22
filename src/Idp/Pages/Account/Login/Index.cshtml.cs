@@ -138,7 +138,7 @@ public class Index : PageModel
                 var additionalClaims = GetAdditionalClaims(swiyuVerifiedIdentity, Consts.LOA_100, Amr.Pwd);
 
                 // Sign in again with the additional claims
-                await _signInManager.SignInWithClaimsAsync(user!, isPersistent: false, additionalClaims);
+                await _signInManager.SignInWithClaimsAsync(user!, isPersistent: rememberLogin, additionalClaims);
             }
         }
 
