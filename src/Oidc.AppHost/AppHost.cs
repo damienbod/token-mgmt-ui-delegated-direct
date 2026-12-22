@@ -5,9 +5,9 @@ var builder = DistributedApplication.CreateBuilder(args);
 const string IDENTITY_PROVIDER = "idp";
 
 IResourceBuilder<DotnetProjectResource>? idp = null;
-IResourceBuilder<ProjectResource>? ui = null;
-IResourceBuilder<ProjectResource>? api = null;
-IResourceBuilder<ProjectResource>? migrationServiceIdp = null;
+IResourceBuilder<DotnetProjectResource>? ui = null;
+IResourceBuilder<DotnetProjectResource>? api = null;
+IResourceBuilder<DotnetProjectResource>? migrationServiceIdp = null;
 
 var stsOidcWebClientPublicPemBase64 = builder.AddParameter("StsOidcWebClientPublicPemBase64");
 var webOidcClientPrivatePemBase64 = builder.AddParameter("WebOidcClientPrivatePemBase64", secret: true);
@@ -50,9 +50,11 @@ var notificationFromEmail = builder.AddParameter("NotificationFromEmail");
 
 var mailomatApiKey = builder.AddParameter("MailomatApiKey", secret: true);
 
-migrationServiceIdp = builder.AddProject<Projects.Idp_Domain_Migrations>("migrations-idp")
+#pragma warning disable ASPIREDOTNETPROJECT001
+migrationServiceIdp = builder.AddDotnetProject("migrations-idp", "../Idp.Domain.Migrations/Idp.Domain.Migrations.csproj")
     .WithReference(databaseIdp)
     .WaitFor(sqlServer);
+#pragma warning restore ASPIREDOTNETPROJECT001
 
 // OIDC web endpoints
 var webOidcAuthority = builder.AddParameter("WebOidcAuthority");
@@ -84,13 +86,16 @@ if (builder.ExecutionContext.IsRunMode)
     });
 }
 
-api = builder.AddProject<Projects.WebApi>("api-service")
+#pragma warning disable ASPIREDOTNETPROJECT001
+api = builder.AddDotnetProject("api-service", "../WebApi/WebApi.csproj")
     .WithExternalHttpEndpoints()
     .WithEnvironment("WebOidcAuthority", webOidcAuthority)
     .WithHttpHealthCheck("/health")
     .WaitFor(idp);
+#pragma warning restore ASPIREDOTNETPROJECT001
 
-ui = builder.AddProject<Projects.Ui>("ui")
+#pragma warning disable ASPIREDOTNETPROJECT001
+ui = builder.AddDotnetProject("ui", "../UI/Ui.csproj")
     .WithExternalHttpEndpoints()
     .WithEnvironment("WebOidcClientId", webOidcClientId)
     .WithEnvironment("WebOidcAuthority", webOidcAuthority)
@@ -102,5 +107,6 @@ ui = builder.AddProject<Projects.Ui>("ui")
     .WithHttpHealthCheck("/health")
     .WithReference(api)
     .WaitFor(idp);
+#pragma warning restore ASPIREDOTNETPROJECT001
 
 builder.Build().Run();
