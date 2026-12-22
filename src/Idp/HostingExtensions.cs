@@ -122,7 +122,7 @@ internal static class HostingExtensions
             .AddSigningCredential(ecdsaCertificateKey, "ES256") // ecdsaCertificate
             .AddInMemoryIdentityResources(Config.IdentityResources)
             .AddInMemoryApiScopes(Config.ApiScopes)
-            .AddInMemoryClients(Config.Clients(builder.Environment, builder.Configuration))
+            .AddInMemoryClients(Config.Clients(builder.Configuration))
             .AddInMemoryApiResources(Config.GetApiResources())
             .AddAspNetIdentity<ApplicationUser>()
             .AddProfileService<ProfileService>();

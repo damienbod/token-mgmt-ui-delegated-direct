@@ -18,13 +18,12 @@ builder.Services.AddAuthentication(options =>
 {
     options.SignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
     options.Scope.Add("profile");
-    options.Scope.Add("myscope");
+    options.Scope.Add("scope-api");
     options.Scope.Add("offline_access");
 
-    var oidcConfig = builder.Configuration.GetSection("OpenIDConnectSettings");
-    options.Authority = oidcConfig["Authority"];
-    options.ClientId = oidcConfig["ClientId"];
-    options.ClientSecret = oidcConfig["ClientSecret"];
+    options.Authority = builder.Configuration["WebOidcAuthority"];
+    options.ClientId = builder.Configuration["WebOidcClientId"];
+    options.ClientSecret = builder.Configuration["WebOidcClientSecret"];
     options.ResponseType = OpenIdConnectResponseType.Code;
     options.MapInboundClaims = false;
     options.TokenValidationParameters.NameClaimType = "name";

@@ -40,8 +40,8 @@ builder.Services.AddControllers();
 builder.Services.AddAuthentication()
     .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
     {
-        options.Authority = "https://localhost:5016/";
-        options.Audience = "rs_myscope";
+        options.Authority = builder.Configuration["WebOidcAuthority"];
+        options.Audience = "api-rs";
     });
 
 builder.Services.AddOpenApi(options =>

@@ -1,7 +1,5 @@
-using Oidc.ServiceDefaults;
 using Open.IdentityServer;
 using Open.IdentityServer.Models;
-using System.Security.Cryptography.X509Certificates;
 
 namespace Idp;
 
@@ -29,29 +27,20 @@ public static class Config
         ];
     }
 
-    public static IEnumerable<Client> Clients(IWebHostEnvironment environment, IConfiguration configuration)
+    public static IEnumerable<Client> Clients(IConfiguration configuration)
     {
         var uiUrl = configuration.GetValue<string>("UiUrl");
-
-        var webClientUrl = configuration.GetValue<string>("WebClientUrl");
-        var stsOidcWebClientPublicPem = ConfigConverter.GetPemFromBase64Config("StsOidcWebClientPublicPemBase64", configuration);
-        var rsaCertificate = X509Certificate2.CreateFromPem(stsOidcWebClientPublicPem);
         var webOidcClientId = configuration.GetValue<string>(Consts.WebOidcClientId);
+        var webOidcClientSecret = configuration.GetValue<string>("WebOidcClientSecret");
 
-        // interactive client using code flow + pkce 
+        // Interactive client using code flow + PKCE.
         return [
             new Client
             {
                 ClientId = webOidcClientId!,
                 ClientSecrets =
                 {
-                        //new Secret("test".Sha256()),
-                        new Secret
-                        {
-                            // X509 cert base64-encoded
-                            Type = IdentityServerConstants.SecretTypes.X509CertificateBase64,
-                            Value = Convert.ToBase64String(rsaCertificate.GetRawCertData())
-                        }
+                    new Secret(webOidcClientSecret!.Sha256())
                 },
                 //RequireDPoP = true,
                 RequirePushedAuthorization = true,
