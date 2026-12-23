@@ -267,7 +267,7 @@ public static class RFC8485
             Consts.LOI_500 => P3,
             Consts.LOI_400 => P3,
             Consts.LOI_300 => P2,
-            Consts.LOI_200 => P1,
+            Consts.LOI_200 => P2,
             Consts.LOI_100 => P1,
             _ => P1
         };
